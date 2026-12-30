@@ -1,0 +1,193 @@
+{
+  "name": "机忆 · A MACHINE REMEMBERS",
+  "version": "1.1 modular",
+  "generatedAt": "2026-12-30T13:29:14.393Z",
+  "files": [
+    {
+      "path": "assets/audio/jiyi.mp3",
+      "bytes": 10201965,
+      "sha256": "d6c7fd942d44b391b04c0a0db31589e0a1d290a24743243f632b085e90fe454b",
+      "mime": "audio/mpeg"
+    },
+    {
+      "path": "assets/css/fonts.css",
+      "bytes": 2533,
+      "sha256": "9439e6304ed04c318c7c12253e8acc55f425f91a308b89f5e284751aeaa8e0c5",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "path": "assets/css/style.css",
+      "bytes": 20497,
+      "sha256": "75d544582644efb0eaef068afbdd55045a30d20759790d85eec9534f95cffa35",
+      "mime": "text/css; charset=utf-8"
+    },
+    {
+      "path": "assets/fonts/cormorant-garamond-italic.woff2",
+      "bytes": 22352,
+      "sha256": "58a3db9113403921a4175b55defcea309c81451457ff499f742e06a9d16961de",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-mono-300.woff2",
+      "bytes": 9272,
+      "sha256": "83046caaa35264ab51348ce57199712f85b49759462754645bf0e42e52ab80c9",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-mono-400.woff2",
+      "bytes": 9468,
+      "sha256": "62236255ecfa50eba1b61ba4c2b7c60647d4b8f5622e19f406b2f44986519e93",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/fonts/ibm-plex-mono-500.woff2",
+      "bytes": 9616,
+      "sha256": "65cdee124b1b529509586188651089d880a2fed1be1865aa998eafe942daa151",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/fonts/noto-sans-sc-subset-2.woff2",
+      "bytes": 137900,
+      "sha256": "4517fbf6756d4c441a07b241f8100f39e29227dc0cd6bf34e80d975edf2969d2",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/fonts/noto-sans-sc-subset.woff2",
+      "bytes": 119764,
+      "sha256": "1fcfa2d0f1d31fd0de76f3f3fd35d0f34355d5f89a760308f994a46d7feaffdb",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/fonts/noto-serif-sc-subset-2.woff2",
+      "bytes": 183248,
+      "sha256": "729d0198f9bcc48b89fdabd643f26187e26fb51b113f91b5da6354b2f3f2dacc",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/fonts/noto-serif-sc-subset.woff2",
+      "bytes": 154548,
+      "sha256": "40f8e4d7e7329aca24e36dfb2f6534503b125b8da5c0cebe45311dacad400788",
+      "mime": "font/woff2"
+    },
+    {
+      "path": "assets/images/poster.jpg",
+      "bytes": 701058,
+      "sha256": "311c5ccc95d3fadad8be0bbddcabc63abd2467f44bdbd3004be03d8300132dae",
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "assets/images/storyboard.jpg",
+      "bytes": 1344286,
+      "sha256": "d6168c1de3943130629ed9952be99264b23a9768cbc37920c68e086c9abd8624",
+      "mime": "image/jpeg"
+    },
+    {
+      "path": "assets/images/xuemei-design.webp",
+      "bytes": 1507294,
+      "sha256": "d2017984ba4d69005489019883acc90b3ec3987931dbc320f53736c139eec020",
+      "mime": "application/octet-stream"
+    },
+    {
+      "path": "assets/images/xuemei-illustration.webp",
+      "bytes": 1127080,
+      "sha256": "ba02e7d00858a630d33296be52131cc29e28e527763ae6e0cd5433e11958a033",
+      "mime": "application/octet-stream"
+    },
+    {
+      "path": "assets/js/app.js",
+      "bytes": 46160,
+      "sha256": "b6ed86320a6d692dfb9bb339ccea5a52284c981d1b7c9bc756909459fe8be534",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/artwork.js",
+      "bytes": 19062,
+      "sha256": "93faeca4c0e3bea5380159c8cdc8e341cd773b7adb4e8b720ce78f65729bd02f",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/compose.js",
+      "bytes": 8029,
+      "sha256": "2a7f12cc482bf1a92e64d892ae5d9dc9c9d3dd1d6848618c5b94e3bcf7fb62c9",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/data.js",
+      "bytes": 22173,
+      "sha256": "8cff98905447998b2cd7e5d7992acf48284f60f9241c6da47f312eef974ed6ff",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/envelope-data.js",
+      "bytes": 27420,
+      "sha256": "d9e344d870b113a96d801de7dbbd2c605e55afa953c6794e8ea569695a1d3c52",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/lyrics.js",
+      "bytes": 18391,
+      "sha256": "a7e74edbc2e016f26973ce6639feb0d62da1773886299c4e2e0c4f08a1a6fabd",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/post.js",
+      "bytes": 12129,
+      "sha256": "34ecf7b18023432c810d38c5ebe1b76c094e6fa68acf03e7b20c9ccf399fb8f6",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/primitives.js",
+      "bytes": 20563,
+      "sha256": "1a582ef16486ffecc0d7eb86a5733eb3b15919ccd55215d5139ca7fd1b8a904b",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/scene-dissolve.js",
+      "bytes": 57343,
+      "sha256": "108a5025368803d5cc664a38625728b826e956ef6a4a999c4a14579b95cc3bc7",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/scene-hover.js",
+      "bytes": 44506,
+      "sha256": "a0feec8dbfdb81d25397a80ec8499ce9aa61b1ae17d781c0e686eeea7d47b78e",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/scene-prologue.js",
+      "bytes": 50801,
+      "sha256": "55508f7ebb6d247a7f321ef745a266ada7273493d3c0b36129e5729e9854609b",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/scene-silence.js",
+      "bytes": 29512,
+      "sha256": "cf4f219ce28dbace091b3a233d5b8321f765585bcc94f7497d89d55adebb5a4d",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/scene-standby.js",
+      "bytes": 65074,
+      "sha256": "9dd80753b80caa3f89ce7d8112646eacff1c22c976c93328bc1f85c26e21848a",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/js/waveform-data.js",
+      "bytes": 2203827,
+      "sha256": "46cdc3a5dfd1ea956e5dc1fed06350efef185dd2b2487b1a953e535417da659a",
+      "mime": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "index.html",
+      "bytes": 8550,
+      "sha256": "7735c703f0cf5e9a0dca4d05c9fa1e195f5accf67f23c6693382dd20b8b65bef",
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 34473,
+      "sha256": "0771df4d5bd37a55e7951fa14e52092d60b765f0c01ab05c22aff0e7736241c0",
+      "mime": "text/markdown; charset=utf-8"
+    }
+  ]
+}

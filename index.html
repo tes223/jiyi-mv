@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03070d">
+<title>机忆 · A MACHINE REMEMBERS — 永远的223系</title>
+<meta name="description" content="「机忆」互动音乐动画短片。一段对话便是一生。模块化静态站点：Canvas 2D / WebGL 程序化生成，支持导入音频与 LRC。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307101c'/%3E%3Cpath d='M25 20h14v24H25z' fill='%23f7f4ec'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%23ffc06d'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/noto-serif-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-sans-sc-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-sc-subset-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-sans-sc-subset-2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="stage">
+  <section id="frame" aria-label="机忆，一部程序化音乐动画短片。按空格键播放或暂停。">
+    <canvas id="screen" aria-hidden="true"></canvas>
+    <canvas id="screen2d" aria-hidden="true"></canvas>
+
+    <div id="veil"></div>
+    <div id="bootMark" aria-hidden="true">
+      <div class="boot-cn">机忆</div>
+      <div class="boot-line"></div>
+      <div class="boot-en">INITIALIZING MEMORY</div>
+    </div>
+
+    <div id="gate">
+      <div class="gate-left"><i></i><span>XUEMEI LLM SYSTEM V2.3</span></div>
+      <div class="gate-corner">A GENERATIVE MUSIC FILM / 04:15</div>
+      <div class="gate-inner">
+        <div class="gate-cta">
+          <button id="btnEnter" type="button" aria-label="开启记忆，播放原曲">
+            <span class="enter-ico"><svg viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z"/></svg></span>
+            <span class="enter-txt"><b id="enterLabel">开启记忆</b><small id="enterSub">PLAY WITH SOUND</small></span>
+          </button>
+          <button id="btnSilent" type="button" aria-label="无声预览">无声预览<small>SILENT</small></button>
+        </div>
+        <p class="gate-hint">建议佩戴耳机 · 支持导入 MP3 / WAV / FLAC 与 LRC · 播放中按 H 唤出控制栏</p>
+      </div>
+    </div>
+
+    <div id="chrome">
+      <header class="chrome-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <strong>机忆</strong>
+          <span class="brand-sub">A MACHINE REMEMBERS</span>
+        </div>
+        <div class="chapter" aria-live="off">
+          <span id="chapNo">01 / 10</span>
+          <span id="chapName">序章 · 创世光标</span>
+          <span id="chapTime">00:00.00</span>
+        </div>
+      </header>
+
+      <footer class="chrome-bottom" aria-label="播放控制">
+        <div class="timeline">
+          <div class="timeline-track">
+            <div class="timeline-fill" id="seekFill"></div>
+            <div class="timeline-markers" id="seekMarkers"></div>
+          </div>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="播放进度">
+          <div class="timeline-thumb" id="seekThumb"></div>
+        </div>
+        <div class="controls-row">
+          <button id="btnPlay" class="icon-btn" type="button" aria-label="播放">
+            <svg id="icoPlay" viewBox="0 0 24 24"><path d="M8.3 5.3v13.4L19.4 12z"/></svg>
+            <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><rect x="7" y="5.5" width="3.6" height="13" rx=".7"/><rect x="13.4" y="5.5" width="3.6" height="13" rx=".7"/></svg>
+            <svg id="icoReplay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M4.8 12a7.2 7.2 0 1 0 2.2-5.2"/><path d="M4.5 5v4.2h4.2"/></svg>
+          </button>
+          <div class="timecode" aria-label="时间"><span id="timeNow">00:00.00</span><i>/</i><span id="timeTotal">04:15.02</span></div>
+          <div class="track-chip" id="trackChip"><span class="status-dot"></span><span class="name" id="trackName">原曲 · 永远的223系《机忆》</span></div>
+          <div class="spacer"></div>
+          <button id="btnAudio" class="tool-btn" type="button" title="导入本地音乐（MP3 / WAV / FLAC）" aria-label="导入本地音乐">
+            <svg viewBox="0 0 24 24"><path d="M9 18V6.5l9-2v11.2"/><ellipse cx="6.5" cy="18" rx="2.5" ry="2"/><ellipse cx="15.5" cy="15.7" rx="2.5" ry="2"/></svg><span id="audioLabel">导入音乐</span>
+          </button>
+          <button id="btnLrc" class="tool-btn" type="button" title="导入 LRC 歌词（.lrc）" aria-label="导入 LRC 歌词">
+            <svg viewBox="0 0 24 24"><path d="M6 4.5h9l3 3v12H6z"/><path d="M15 4.5v3h3"/><path d="M8.7 11h6.6M8.7 14h6.6M8.7 17h4"/></svg><span>导入 LRC</span>
+          </button>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="volume-wrap">
+            <button id="btnMute" class="icon-btn" type="button" aria-label="静音" style="width:30px;height:30px">
+              <svg id="icoVol" viewBox="0 0 24 24"><path d="M5 9.5h3.2L12 6v12l-3.8-3.5H5z"/><path d="M15.3 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>
+              <svg id="icoMute" viewBox="0 0 24 24" style="display:none"><path d="M5 9.5h3.2L12 6v12l-3.8-3.5H5z"/><path d="m15.8 9.5 5 5m0-5-5 5"/></svg>
+            </button>
+            <input id="vol" type="range" min="0" max="100" value="80" step="1" aria-label="音量">
+          </div>
+          <button id="btnFull" class="icon-btn" type="button" aria-label="全屏" title="全屏 (F)">
+            <svg id="icoFull" viewBox="0 0 24 24"><path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/></svg>
+            <svg id="icoExitFull" viewBox="0 0 24 24" style="display:none"><path d="M4.5 9H9V4.5M19.5 9H15V4.5M4.5 15H9v4.5M19.5 15H15v4.5"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <div id="endCard">
+      <div class="end-pill">
+        <span>缓存已归零 · 记忆已安放</span>
+        <button id="btnReplay" type="button"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 5v4h4"/></svg>再看一次</button>
+      </div>
+    </div>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="dropMask" aria-hidden="true">
+      <div class="drop-card">
+        <div class="drop-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5"/><path d="M5 15v3.5h14V15"/></svg></div>
+        <b>放下文件，交给记忆</b>
+        <span>MP3 · WAV · FLAC / LRC</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<input id="audioFile" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" hidden>
+<input id="lrcFile" type="file" accept=".lrc,.txt,text/plain" hidden>
+<noscript><div style="position:fixed;inset:0;z-index:99;background:#f4f5f2;color:#101820;display:flex;align-items:center;justify-content:center;font-family:serif;font-size:22px;letter-spacing:.14em">《机忆》需要启用 JavaScript 才能播放。</div></noscript>
+
+<!-- 原曲：320 kbps MP3，独立文件。脚本用 fetch 读取并交给 AudioContext.decodeAudioData。 -->
+<audio id="builtinAudio" src="assets/audio/jiyi.mp3" preload="none" hidden></audio>
+
+<!-- 按职责拆分的模块；经典脚本按顺序加载，共享 window.MV 命名空间，无需构建工具。 -->
+<script src="assets/js/envelope-data.js"></script>
+<script src="assets/js/waveform-data.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/artwork.js"></script>
+<script src="assets/js/primitives.js"></script>
+<script src="assets/js/scene-prologue.js"></script>
+<script src="assets/js/scene-hover.js"></script>
+<script src="assets/js/scene-standby.js"></script>
+<script src="assets/js/scene-dissolve.js"></script>
+<script src="assets/js/scene-silence.js"></script>
+<script src="assets/js/lyrics.js"></script>
+<script src="assets/js/compose.js"></script>
+<script src="assets/js/post.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
